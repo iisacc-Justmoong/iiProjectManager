@@ -1,0 +1,11 @@
+#pragma once
+
+// C++ public entry for iiProjectManager; the linked components select the API.
+
+#if defined(IISDK_IMPORT_IIPROJECTMANAGER_CORE)
+#include <ProjectManager.h>
+#endif
+
+#if defined(IISDK_IMPORT_IIPROJECTMANAGER_SQLITE)
+#include <SqliteIndex.h>
+#endif

@@ -1,0 +1,83 @@
+{
+  "format": "iisacc.agent-document-index",
+  "schema_version": 1,
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiProjectManager",
+    "name": "iiProjectManager",
+    "root": "SDK/iiProjectManager",
+    "kind": "sdk"
+  },
+  "documentation_root": "docs",
+  "agent_schema": "docs/agent-document.schema.json",
+  "documents": [
+    {
+      "document_id": "urn:iisacc:document:833cac299ca72e8aa536765664fb3459ea4537ebcccdf136c13f831c3dc0c517",
+      "source": "AGENT.md",
+      "agent_json": "docs/Entrypoints/AGENT.agent.json",
+      "source_sha256": "4549262f4e6f124ac8d11220f362ac797c4e505d4c11ca5692d5d35d2354a15f",
+      "role": "instructions"
+    },
+    {
+      "document_id": "urn:iisacc:document:58f2be1e0dbaf516ffa7b00bc4bd7dbe8383335decbd7e531ae9d00e296e83d8",
+      "source": "README.md",
+      "agent_json": "docs/Entrypoints/README.agent.json",
+      "source_sha256": "156661875cd10dfcda7d00a2022ceb261296f0471f8d5dcf2f1eb29e5aac06a2",
+      "role": "overview"
+    },
+    {
+      "document_id": "urn:iisacc:document:7ec5e79b9012ae6615893664139e52211dd9734debc79115edc99a508c037ae5",
+      "source": "docs/BuildLayout.md",
+      "agent_json": "docs/BuildLayout.agent.json",
+      "source_sha256": "b5f6688f81cb8ca2ba8f681a22e000354ee1079c9fff7274b4f9c7ea58ca6ad6",
+      "role": "guide"
+    },
+    {
+      "document_id": "urn:iisacc:document:56a55530c9d6eab6d8e9c2ca2f12292feaf90486e7abefd862958ea0a4463c42",
+      "source": "docs/Design.md",
+      "agent_json": "docs/Design.agent.json",
+      "source_sha256": "e5daa1fbbba6ca8cb097f0eefcdc76dd7d67b476c896405b1147ad80cd2f1660",
+      "role": "reference"
+    },
+    {
+      "document_id": "urn:iisacc:document:b10aeee5dbb5ac84422546aec8fa409695b80b8374deccead2b2ec32830dff33",
+      "source": "docs/DynamicLinking.md",
+      "agent_json": "docs/DynamicLinking.agent.json",
+      "source_sha256": "73ce8c4f7316d6cfb35959043f47c8021cd3f2be1f053895f9edd60375835e77",
+      "role": "guide"
+    },
+    {
+      "document_id": "urn:iisacc:document:068dafe43ad6b3e21d77ec6151d1b7ec3aab250e9f5350a1c37a1b39981d5b9d",
+      "source": "docs/README.md",
+      "agent_json": "docs/README.agent.json",
+      "source_sha256": "fc8a6d9f5f6dea050fc8b663c42c6f2d134092f062fa5d7008d125484fa06c2e",
+      "role": "overview"
+    },
+    {
+      "document_id": "urn:iisacc:document:1be4915521b9af50beffce0c3e6ad56e392228f0373f527fe0c1812bd3b80073",
+      "source": "docs/Validation.md",
+      "agent_json": "docs/Validation.agent.json",
+      "source_sha256": "a8fb8dd3316024fbcc3d61b73e9dc7372be38d2b41ae63e270c20d7a903bfdd4",
+      "role": "guide"
+    },
+    {
+      "document_id": "urn:iisacc:document:f25dda8e66125e0e3b24cb23bd33ad849d142f46eb1f10e6ec9798661c098999",
+      "source": "docs/documentation-structure.md",
+      "agent_json": "docs/documentation-structure.agent.json",
+      "source_sha256": "463698ad44424a608195e9757e66d4158d5862bc3bd75176a77a60cb463641e1",
+      "role": "guide"
+    }
+  ],
+  "layout": {
+    "human_entry": "README.md",
+    "agent_entry": "AGENT.md",
+    "human_format": "markdown",
+    "agent_format": "structured_json",
+    "source_authority": "markdown"
+  },
+  "provenance": {
+    "generator": "workspace-docs",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

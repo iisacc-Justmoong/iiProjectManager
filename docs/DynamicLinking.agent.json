@@ -1,0 +1,107 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:b10aeee5dbb5ac84422546aec8fa409695b80b8374deccead2b2ec32830dff33",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiProjectManager",
+    "name": "iiProjectManager",
+    "root": "SDK/iiProjectManager",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "docs/DynamicLinking.md",
+    "sha256": "73ce8c4f7316d6cfb35959043f47c8021cd3f2be1f053895f9edd60375835e77",
+    "bytes": 716,
+    "line_count": 10,
+    "encoding": "utf-8",
+    "language": "ko"
+  },
+  "document": {
+    "title": "동적 라이브러리 빌드",
+    "role": "guide",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "id": "b000001",
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# 동적 라이브러리 빌드\n",
+      "level": 1,
+      "title": "동적 라이브러리 빌드"
+    },
+    {
+      "id": "b000002",
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n"
+    },
+    {
+      "id": "b000003",
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 7,
+      "raw": "`iiProjectManager`와 선택적 SQLite 인덱스는 기본적으로 공유 라이브러리로\n빌드한다. 정적 산출물이 필요한 소비자는 `BUILD_SHARED_LIBS=OFF`를 지정한다.\n공개 CMake 타깃은 그대로 유지하며 Windows에서는 DLL 심볼을 내보내고 iOS에서는\n프레임워크로 설치한다. 앱은 실제 사용하는 공유 라이브러리와 필요한 런타임을\n패키지에 포함해야 한다. SQLite 인덱스는 독립적인 선택 기능이다.\n"
+    },
+    {
+      "id": "b000004",
+      "kind": "blank",
+      "start_line": 8,
+      "end_line": 8,
+      "raw": "\n"
+    },
+    {
+      "id": "b000005",
+      "kind": "paragraph",
+      "start_line": 9,
+      "end_line": 10,
+      "raw": "공유 연결 검사는 소비 실행 파일의 종속 정보를 분석하며 앱을 실행하지 않는다.\n다른 운영체제와 기기의 실제 동작은 별도로 검증해야 한다.\n"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "동적 라이브러리 빌드",
+      "anchor": "동적-라이브러리-빌드",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000003",
+        "line": 7,
+        "text": "패키지에 포함해야 한다. SQLite 인덱스는 독립적인 선택 기능이다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000005",
+        "line": 9,
+        "text": "공유 연결 검사는 소비 실행 파일의 종속 정보를 분석하며 앱을 실행하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000005",
+        "line": 10,
+        "text": "다른 운영체제와 기기의 실제 동작은 별도로 검증해야 한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      }
+    ],
+    "commands": [],
+    "links": [],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "workspace-docs",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

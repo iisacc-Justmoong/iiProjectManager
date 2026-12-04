@@ -1,0 +1,11 @@
+build/
+/resources/dependencies/
+/resources/.t/
+/resources/.state/
+/resources/.recovery/
+__pycache__/
+*.pyc
+.DS_Store
+.iisacc-temporary.lock
+*.iisacc-preview
+resources/

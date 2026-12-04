@@ -1,0 +1,69 @@
+{
+  "format": "iisacc.agent-document-index",
+  "schema_version": 1,
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiProjectManager%2Fexample%2FFileProvider",
+    "name": "FileProvider",
+    "root": "SDK/iiProjectManager/example/FileProvider",
+    "kind": "application"
+  },
+  "documentation_root": "docs",
+  "agent_schema": "docs/agent-document.schema.json",
+  "documents": [
+    {
+      "document_id": "urn:iisacc:document:f0ecb34ccbccfb0c908705d9e10876265085fc6e4c62504eb42da74c5cdeec81",
+      "source": "AGENT.md",
+      "agent_json": "docs/Entrypoints/AGENT.agent.json",
+      "source_sha256": "ad740b4901bead2e9db06411eccbddc88ac592bed6038e47c4f79e964924ea0f",
+      "role": "instructions"
+    },
+    {
+      "document_id": "urn:iisacc:document:b598be5c6ef5b397ba28d8bb797985aeda6cdbec8aaeea432bb09cada50b3d4d",
+      "source": "README.md",
+      "agent_json": "docs/Entrypoints/README.agent.json",
+      "source_sha256": "f9c4e9b5aa5e76b8d8569ade95111f87b8aff0563fadb8eb4d1a7db0663472a7",
+      "role": "overview"
+    },
+    {
+      "document_id": "urn:iisacc:document:3b7f4f1e29d136356240b453b1b8fdc562609f820239c099b449bd14c3ccf693",
+      "source": "docs/Integration.md",
+      "agent_json": "docs/Integration.agent.json",
+      "source_sha256": "e8eddd45695d979341380f83f2a9b92a012144f26fcef0f19cf035231e1a9c70",
+      "role": "guide"
+    },
+    {
+      "document_id": "urn:iisacc:document:c8e6909debbb76f5e5b49f5877d3e295fce26dcf5c15947d9ab976d5ccec1587",
+      "source": "docs/README.md",
+      "agent_json": "docs/README.agent.json",
+      "source_sha256": "09f95e4a618203674f35fbd772beb35bc4d0a2a3031f8eecffb034f566a1e155",
+      "role": "overview"
+    },
+    {
+      "document_id": "urn:iisacc:document:e92225f516e474f8c9c1d3e6cab21b760c10945033c02e427ea9f784583995a8",
+      "source": "docs/Validation.md",
+      "agent_json": "docs/Validation.agent.json",
+      "source_sha256": "2cf1b08a7060607354cbc9df9b22713acc38aadffe17d3b152cabcc734ac272a",
+      "role": "guide"
+    },
+    {
+      "document_id": "urn:iisacc:document:be00dbfd4d6b5126e704d91c23ab5248d2bd0b8526a8388416166b8335438d78",
+      "source": "docs/documentation-structure.md",
+      "agent_json": "docs/documentation-structure.agent.json",
+      "source_sha256": "9b0ec0a47967040c30e732e239114559e5bf77cf0a3b9f0f99889a230e5a2eda",
+      "role": "guide"
+    }
+  ],
+  "layout": {
+    "human_entry": "README.md",
+    "agent_entry": "AGENT.md",
+    "human_format": "markdown",
+    "agent_format": "structured_json",
+    "source_authority": "markdown"
+  },
+  "provenance": {
+    "generator": "workspace-docs",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

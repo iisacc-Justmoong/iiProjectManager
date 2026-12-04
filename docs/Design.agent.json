@@ -1,0 +1,472 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:56a55530c9d6eab6d8e9c2ca2f12292feaf90486e7abefd862958ea0a4463c42",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiProjectManager",
+    "name": "iiProjectManager",
+    "root": "SDK/iiProjectManager",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "docs/Design.md",
+    "sha256": "e5daa1fbbba6ca8cb097f0eefcdc76dd7d67b476c896405b1147ad80cd2f1660",
+    "bytes": 8648,
+    "line_count": 56,
+    "encoding": "utf-8",
+    "language": "ko"
+  },
+  "document": {
+    "title": "목표 중심 프로젝트와 패키지 계약",
+    "role": "reference",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "id": "b000001",
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# 목표 중심 프로젝트와 패키지 계약\n",
+      "level": 1,
+      "title": "목표 중심 프로젝트와 패키지 계약"
+    },
+    {
+      "id": "b000002",
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n"
+    },
+    {
+      "id": "b000003",
+      "kind": "heading",
+      "start_line": 3,
+      "end_line": 3,
+      "raw": "## 의미와 책임\n",
+      "level": 2,
+      "title": "의미와 책임"
+    },
+    {
+      "id": "b000004",
+      "kind": "blank",
+      "start_line": 4,
+      "end_line": 4,
+      "raw": "\n"
+    },
+    {
+      "id": "b000005",
+      "kind": "paragraph",
+      "start_line": 5,
+      "end_line": 5,
+      "raw": "프로젝트는 사용자가 달성하려는 목표와 그 목표를 위해 명시적으로 고른 리소스·관계의 묶음이다. 단일 저작 파일이나 특정 앱의 문서가 아니다. `Manifest`의 `projectId`와 목표의 `id`는 호출자가 지정한 안정적인 문자열이며 경로·파일명 변경에 따라 다시 생성하지 않는다. 동일 파일이 여러 프로젝트에서 다른 목적과 관계로 사용될 수 있다.\n"
+    },
+    {
+      "id": "b000006",
+      "kind": "blank",
+      "start_line": 6,
+      "end_line": 6,
+      "raw": "\n"
+    },
+    {
+      "id": "b000007",
+      "kind": "paragraph",
+      "start_line": 7,
+      "end_line": 7,
+      "raw": "`Goal`은 진술, 요구사항, 제약, 완료 조건과 이를 지정한 사용자 ID를 보관한다. `Entity`는 프로젝트 안의 개념, `Resource`는 사용자가 선택한 에셋이나 참조, `Relation`은 타입이 있는 관계다. 리소스에는 이름과 포함 목적, 선택자, 위치가 필요하다. 엔티티가 에셋을 `iip:hasAsset`으로 참조하고 다른 엔티티를 `iip:visualizes`로 설명하는 식으로 원본 바이트와 프로젝트별 의미를 분리한다. 작업·과정은 `iip:Activity` 엔티티로, 결과는 Resource와 `iip:derivedFrom` 등으로 표현할 수 있다. 태스크 관리나 자동 추론 엔진은 제공하지 않는다.\n"
+    },
+    {
+      "id": "b000008",
+      "kind": "blank",
+      "start_line": 8,
+      "end_line": 8,
+      "raw": "\n"
+    },
+    {
+      "id": "b000009",
+      "kind": "paragraph",
+      "start_line": 9,
+      "end_line": 9,
+      "raw": "`embedded`는 `assets/` 내부의 상대 경로이고 `reference`는 호스트가 해석할 외부 식별자다. `derived`는 위치와 독립적인 출처 표시이므로 어느 위치에서도 설정할 수 있다. SHA-256 및 크기는 선택적으로 기록할 수 있다. 파일을 복사한다고 자동으로 프로젝트 구성원이 되지 않으며, 트랜잭션으로 사용자가 목적을 명시해 등록해야 한다. 원본이 변경되면 같은 경로라도 저장된 해시와의 일치 여부는 별도 확인해야 한다.\n"
+    },
+    {
+      "id": "b000010",
+      "kind": "blank",
+      "start_line": 10,
+      "end_line": 10,
+      "raw": "\n"
+    },
+    {
+      "id": "b000011",
+      "kind": "heading",
+      "start_line": 11,
+      "end_line": 11,
+      "raw": "## 디스크 형식과 원본\n",
+      "level": 2,
+      "title": "디스크 형식과 원본"
+    },
+    {
+      "id": "b000012",
+      "kind": "blank",
+      "start_line": 12,
+      "end_line": 12,
+      "raw": "\n"
+    },
+    {
+      "id": "b000013",
+      "kind": "fenced_code",
+      "start_line": 13,
+      "end_line": 26,
+      "raw": "```text\nExample.iiproject/\n  manifest.json\n  revisions/r<revision>-<digest>/\n    goal.json\n    schema/entities.json\n    schema/relations.json\n    schema/constraints.json\n    ontology.jsonld\n    history.json\n  assets/...\n  index/project.sqlite              # 선택적이고 재구축 가능\n  .iiproject-control/...            # 제공자 구현의 잠금용 상태\n```\n",
+      "language": "text",
+      "code": "Example.iiproject/\n  manifest.json\n  revisions/r<revision>-<digest>/\n    goal.json\n    schema/entities.json\n    schema/relations.json\n    schema/constraints.json\n    ontology.jsonld\n    history.json\n  assets/...\n  index/project.sqlite              # 선택적이고 재구축 가능\n  .iiproject-control/...            # 제공자 구현의 잠금용 상태\n",
+      "closed": true
+    },
+    {
+      "id": "b000014",
+      "kind": "blank",
+      "start_line": 27,
+      "end_line": 27,
+      "raw": "\n"
+    },
+    {
+      "id": "b000015",
+      "kind": "paragraph",
+      "start_line": 28,
+      "end_line": 28,
+      "raw": "`manifest.json`은 형식 `iisacc.project` 버전 1.0, 프로젝트 식별, 현재 revision, 각 정규 문서의 패키지 상대 경로와 SHA-256, 선택적 인덱스 위치, 에이전트 탐색 순서를 기록한다. 각 revision의 목표·스키마·그래프·이력 파일이 정규 데이터다. 파일 경로와 해시를 통해 현재 revision을 지정하며, 이전 revision은 이력의 해시 참조로 연결한다. 기존 revision 디렉터리는 수정하지 않는다. SQLite는 정규 데이터의 검색용 투영으로만 사용하며 앱별 정규 데이터의 저장소가 아니다. 캐시를 잃으면 그래프로 재구축할 수 있다.\n"
+    },
+    {
+      "id": "b000016",
+      "kind": "blank",
+      "start_line": 29,
+      "end_line": 29,
+      "raw": "\n"
+    },
+    {
+      "id": "b000017",
+      "kind": "paragraph",
+      "start_line": 30,
+      "end_line": 30,
+      "raw": "JSON-LD 그래프는 인라인 컨텍스트를 사용하며 외부 컨텍스트를 다운로드하지 않는다. 기본 타입은 Entity, Goal, Resource, Activity, Character와 CharacterConcept이며, 기본 관계에는 hasAsset, visualizes, derivedFrom, dependsOn, contributesTo, references가 있다. 스키마는 타입 설명과 부모, 관계의 양 끝 타입·최대 차수·비순환 여부, 속성의 필수 여부와 값 타입을 정의한다. 프로젝트별 타입과 관계를 추가할 수 있다. 이는 제한된 타입 그래프 및 제약 검증이며 전체 RDF/OWL 추론기나 SPARQL 엔진을 뜻하지 않는다.\n"
+    },
+    {
+      "id": "b000018",
+      "kind": "blank",
+      "start_line": 31,
+      "end_line": 31,
+      "raw": "\n"
+    },
+    {
+      "id": "b000019",
+      "kind": "paragraph",
+      "start_line": 32,
+      "end_line": 32,
+      "raw": "모르는 확장 JSON 필드, JSON-LD 컨텍스트, 알 수 없는 그래프 노드는 저장 후 다시 기록할 때 보존한다. 알 수 없는 노드는 `snapshot().unknownNodesJson`으로 확인할 수 있으나 일반 타입 검색 인덱스에 포함되지 않는다. 앱 간 검색이 필요한 확장 개념은 스키마에 타입을 정의하고 `iip:Entity` 노드의 `semanticType`으로 표현한다. 지원하지 않는 핵심 형식의 major 또는 minor 버전은 조용히 덮어쓰지 않고 거부한다. 보존은 JSON 값의 의미에 관한 것이며 공백과 키 순서의 바이트 동일성을 보장하지 않는다.\n"
+    },
+    {
+      "id": "b000020",
+      "kind": "blank",
+      "start_line": 33,
+      "end_line": 33,
+      "raw": "\n"
+    },
+    {
+      "id": "b000021",
+      "kind": "heading",
+      "start_line": 34,
+      "end_line": 34,
+      "raw": "## API와 탐색 비용\n",
+      "level": 2,
+      "title": "API와 탐색 비용"
+    },
+    {
+      "id": "b000022",
+      "kind": "blank",
+      "start_line": 35,
+      "end_line": 35,
+      "raw": "\n"
+    },
+    {
+      "id": "b000023",
+      "kind": "paragraph",
+      "start_line": 36,
+      "end_line": 36,
+      "raw": "호스트는 `PackagePort`에 제한된 크기의 읽기, SHA-256, 시간, 조건부 게시, 리소스 해석을 공급한다. 이 SDK는 다른 iiSDK나 Qt에 링크하지 않고 직접 파일을 열지 않는다. 앱은 iiFileProvider와 이 SDK를 별도로 연결한다. 실제 제공자 연결과 명령행은 [별도 통합](../example/FileProvider/docs/Integration.md)을 따른다.\n"
+    },
+    {
+      "id": "b000024",
+      "kind": "blank",
+      "start_line": 37,
+      "end_line": 37,
+      "raw": "\n"
+    },
+    {
+      "id": "b000025",
+      "kind": "list",
+      "start_line": 38,
+      "end_line": 42,
+      "raw": "1. `Project::open`은 manifest, goal, 세 스키마 문서를 읽고 해시를 검증한다. 에셋이나 전체 온톨로지는 읽지 않는다.\n2. `goal()`, `schema()`로 의미와 제약을 파악한다. `query()`와 `relations()`는 현재 revision 및 그래프 해시에 맞는 인덱스가 있으면 이를 사용하고, 없거나 실패하면 정규 그래프를 지연 로드한다.\n3. `snapshot()`은 그래프와 알려지지 않은 확장 노드를 포함한 메타데이터를 반환한다. `traverse()`는 깊이·노드·간선 상한을 가진 그래프 순회다.\n4. `resolve(id)`는 한 리소스의 현재 위치 및 가용 상태를 호스트에 요청한다. 파일 내용을 읽거나 URL을 다운로드하지 않는다.\n5. `validate()`는 캐시를 신뢰하지 않고 현재 manifest와 정규 메타데이터를 다시 읽어 해시·스키마·그래프·이력 헤드를 확인한다. 선택적 가용성 검사는 위치 존재 여부이고 에셋 본문의 해시 검증이 아니다.\n",
+      "items": [
+        {
+          "marker": "1.",
+          "text": "`Project::open`은 manifest, goal, 세 스키마 문서를 읽고 해시를 검증한다. 에셋이나 전체 온톨로지는 읽지 않는다.",
+          "checked": null
+        },
+        {
+          "marker": "2.",
+          "text": "`goal()`, `schema()`로 의미와 제약을 파악한다. `query()`와 `relations()`는 현재 revision 및 그래프 해시에 맞는 인덱스가 있으면 이를 사용하고, 없거나 실패하면 정규 그래프를 지연 로드한다.",
+          "checked": null
+        },
+        {
+          "marker": "3.",
+          "text": "`snapshot()`은 그래프와 알려지지 않은 확장 노드를 포함한 메타데이터를 반환한다. `traverse()`는 깊이·노드·간선 상한을 가진 그래프 순회다.",
+          "checked": null
+        },
+        {
+          "marker": "4.",
+          "text": "`resolve(id)`는 한 리소스의 현재 위치 및 가용 상태를 호스트에 요청한다. 파일 내용을 읽거나 URL을 다운로드하지 않는다.",
+          "checked": null
+        },
+        {
+          "marker": "5.",
+          "text": "`validate()`는 캐시를 신뢰하지 않고 현재 manifest와 정규 메타데이터를 다시 읽어 해시·스키마·그래프·이력 헤드를 확인한다. 선택적 가용성 검사는 위치 존재 여부이고 에셋 본문의 해시 검증이 아니다.",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "id": "b000026",
+      "kind": "blank",
+      "start_line": 43,
+      "end_line": 43,
+      "raw": "\n"
+    },
+    {
+      "id": "b000027",
+      "kind": "paragraph",
+      "start_line": 44,
+      "end_line": 44,
+      "raw": "검색의 텍스트 조건은 이름과 목적의 부분 문자열로 ASCII 문자에 대해서만 대소문자를 접는다. 의미 임베딩이나 다국어 형태소 검색이 아니다. 페이지의 `afterId`는 같은 열린 revision과 동일한 조건에서 사용해야 하며, 갱신 후에는 첫 페이지부터 다시 조회해야 한다. 현재 커서는 revision에 암호학적으로 묶이지 않는다. 문서마다 64 MiB, manifest 2 MiB를 상한으로 하며 대규모 그래프의 첫 비인덱스 조회에는 전체 메타데이터를 읽을 수 있다. 에셋 바이트는 이 상한에 포함되지 않는다.\n"
+    },
+    {
+      "id": "b000028",
+      "kind": "blank",
+      "start_line": 45,
+      "end_line": 45,
+      "raw": "\n"
+    },
+    {
+      "id": "b000029",
+      "kind": "heading",
+      "start_line": 46,
+      "end_line": 46,
+      "raw": "## 변경과 출처\n",
+      "level": 2,
+      "title": "변경과 출처"
+    },
+    {
+      "id": "b000030",
+      "kind": "blank",
+      "start_line": 47,
+      "end_line": 47,
+      "raw": "\n"
+    },
+    {
+      "id": "b000031",
+      "kind": "paragraph",
+      "start_line": 48,
+      "end_line": 48,
+      "raw": "`Capabilities`는 호스트가 부여하는 호출 수준 권한이다. 읽기, 프로젝트 이름·확장, 목표·스키마·엔티티·리소스 편집, 명시 관계, 관찰, 추론 제안, 확인과 인덱스 재구축을 구분한다. `setName`은 안정적인 프로젝트 ID를 유지하며 이름을 바꾸고 `mergeManifestExtensions`는 다른 앱의 알 수 없는 필드를 보존하면서 확장을 병합한다. 프로젝트 이름·확장과 최초 목표, 리소스 선택 및 엔티티 선언은 user 역할만 허용한다. 에이전트의 추론은 `inferred` 출처와 제안자 ID로 보관하고 기본 관계 조회에서 미확정 제안을 제외한다. 사용자가 확인해도 원래 `inferred` 출처와 제안자를 유지하며 확인자·시각을 추가한다. 시스템 관찰은 별도 `observed` 출처다.\n"
+    },
+    {
+      "id": "b000032",
+      "kind": "blank",
+      "start_line": 49,
+      "end_line": 49,
+      "raw": "\n"
+    },
+    {
+      "id": "b000033",
+      "kind": "paragraph",
+      "start_line": 50,
+      "end_line": 50,
+      "raw": "미확정 제안도 관계의 양 끝과 타입은 스키마에 맞아야 하지만, 확정된 관계의 최대 차수나 비순환 제약에는 영향을 주지 않는다. 사용자가 제안을 확인하는 트랜잭션에서는 그 관계를 포함하여 전체 제약을 다시 검증하므로 충돌하는 제안은 확정되지 않는다.\n"
+    },
+    {
+      "id": "b000034",
+      "kind": "blank",
+      "start_line": 51,
+      "end_line": 51,
+      "raw": "\n"
+    },
+    {
+      "id": "b000035",
+      "kind": "paragraph",
+      "start_line": 52,
+      "end_line": 52,
+      "raw": "이 역할·ID와 권한은 호스트가 정한다. 이 SDK는 로그인, 신원 증명, 서명, 변조 방지 또는 OS 수준 접근 제어를 제공하지 않으므로 신뢰 경계에서 호스트가 인증과 권한 부여를 수행해야 한다. 해시는 손상 감지용이며 서명이 아니다.\n"
+    },
+    {
+      "id": "b000036",
+      "kind": "blank",
+      "start_line": 53,
+      "end_line": 53,
+      "raw": "\n"
+    },
+    {
+      "id": "b000037",
+      "kind": "paragraph",
+      "start_line": 54,
+      "end_line": 54,
+      "raw": "트랜잭션은 완성된 그래프와 스키마를 검증한 후 새 불변 revision을 준비하고, 호스트 제공자가 예상 manifest를 확인한 뒤 새 manifest를 마지막에 원자적으로 게시한다. 협력하는 작성자 간 충돌을 감지하며 기존 상태를 보존한다. 다른 프로그램이 잠금 계약을 무시하는 경우까지 강제 직렬화하지 않는다. 실패한 게시가 불변 revision이나 임포트된 미등록 에셋을 남길 수 있다. 자동 삭제는 하지 않으며 명시적인 복구 정책이 필요하다.\n"
+    },
+    {
+      "id": "b000038",
+      "kind": "blank",
+      "start_line": 55,
+      "end_line": 55,
+      "raw": "\n"
+    },
+    {
+      "id": "b000039",
+      "kind": "paragraph",
+      "start_line": 56,
+      "end_line": 56,
+      "raw": "이력은 revision별 작성자, 시각, 변경 영역과 이전 이력 참조를 기록한다. 정규 메타데이터의 이력이지 에셋 바이트 전체의 버전 관리, 상세 diff 또는 외부 프로그램에서 생긴 모든 변경의 기록은 아니다. 에셋 복사와 의미 그래프의 등록은 별개이므로 단일 원자적 트랜잭션이 아니다.\n"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "목표 중심 프로젝트와 패키지 계약",
+      "anchor": "목표-중심-프로젝트와-패키지-계약",
+      "start_line": 1
+    },
+    {
+      "block_id": "b000003",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "의미와 책임",
+      "anchor": "의미와-책임",
+      "start_line": 3
+    },
+    {
+      "block_id": "b000011",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "디스크 형식과 원본",
+      "anchor": "디스크-형식과-원본",
+      "start_line": 11
+    },
+    {
+      "block_id": "b000021",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "API와 탐색 비용",
+      "anchor": "api와-탐색-비용",
+      "start_line": 34
+    },
+    {
+      "block_id": "b000029",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "변경과 출처",
+      "anchor": "변경과-출처",
+      "start_line": 46
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000005",
+        "line": 5,
+        "text": "프로젝트는 사용자가 달성하려는 목표와 그 목표를 위해 명시적으로 고른 리소스·관계의 묶음이다. 단일 저작 파일이나 특정 앱의 문서가 아니다. `Manifest`의 `projectId`와 목표의 `id`는 호출자가 지정한 안정적인 문자열이며 경로·파일명 변경에 따라 다시 생성하지 않는다. 동일 파일이 여러 프로젝트에서 다른 목적과 관계로 사용될 수 있다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000007",
+        "line": 7,
+        "text": "`Goal`은 진술, 요구사항, 제약, 완료 조건과 이를 지정한 사용자 ID를 보관한다. `Entity`는 프로젝트 안의 개념, `Resource`는 사용자가 선택한 에셋이나 참조, `Relation`은 타입이 있는 관계다. 리소스에는 이름과 포함 목적, 선택자, 위치가 필요하다. 엔티티가 에셋을 `iip:hasAsset`으로 참조하고 다른 엔티티를 `iip:visualizes`로 설명하는 식으로 원본 바이트와 프로젝트별 의미를 분리한다. 작업·과정은 `iip:Activity` 엔티티로, 결과는 Resource와 `iip:derivedFrom` 등으로 표현할 수 있다. 태스크 관리나 자동 추론 엔진은 제공하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000009",
+        "line": 9,
+        "text": "`embedded`는 `assets/` 내부의 상대 경로이고 `reference`는 호스트가 해석할 외부 식별자다. `derived`는 위치와 독립적인 출처 표시이므로 어느 위치에서도 설정할 수 있다. SHA-256 및 크기는 선택적으로 기록할 수 있다. 파일을 복사한다고 자동으로 프로젝트 구성원이 되지 않으며, 트랜잭션으로 사용자가 목적을 명시해 등록해야 한다. 원본이 변경되면 같은 경로라도 저장된 해시와의 일치 여부는 별도 확인해야 한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000015",
+        "line": 28,
+        "text": "`manifest.json`은 형식 `iisacc.project` 버전 1.0, 프로젝트 식별, 현재 revision, 각 정규 문서의 패키지 상대 경로와 SHA-256, 선택적 인덱스 위치, 에이전트 탐색 순서를 기록한다. 각 revision의 목표·스키마·그래프·이력 파일이 정규 데이터다. 파일 경로와 해시를 통해 현재 revision을 지정하며, 이전 revision은 이력의 해시 참조로 연결한다. 기존 revision 디렉터리는 수정하지 않는다. SQLite는 정규 데이터의 검색용 투영으로만 사용하며 앱별 정규 데이터의 저장소가 아니다. 캐시를 잃으면 그래프로 재구축할 수 있다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000017",
+        "line": 30,
+        "text": "JSON-LD 그래프는 인라인 컨텍스트를 사용하며 외부 컨텍스트를 다운로드하지 않는다. 기본 타입은 Entity, Goal, Resource, Activity, Character와 CharacterConcept이며, 기본 관계에는 hasAsset, visualizes, derivedFrom, dependsOn, contributesTo, references가 있다. 스키마는 타입 설명과 부모, 관계의 양 끝 타입·최대 차수·비순환 여부, 속성의 필수 여부와 값 타입을 정의한다. 프로젝트별 타입과 관계를 추가할 수 있다. 이는 제한된 타입 그래프 및 제약 검증이며 전체 RDF/OWL 추론기나 SPARQL 엔진을 뜻하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000019",
+        "line": 32,
+        "text": "모르는 확장 JSON 필드, JSON-LD 컨텍스트, 알 수 없는 그래프 노드는 저장 후 다시 기록할 때 보존한다. 알 수 없는 노드는 `snapshot().unknownNodesJson`으로 확인할 수 있으나 일반 타입 검색 인덱스에 포함되지 않는다. 앱 간 검색이 필요한 확장 개념은 스키마에 타입을 정의하고 `iip:Entity` 노드의 `semanticType`으로 표현한다. 지원하지 않는 핵심 형식의 major 또는 minor 버전은 조용히 덮어쓰지 않고 거부한다. 보존은 JSON 값의 의미에 관한 것이며 공백과 키 순서의 바이트 동일성을 보장하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000025",
+        "line": 41,
+        "text": "4. `resolve(id)`는 한 리소스의 현재 위치 및 가용 상태를 호스트에 요청한다. 파일 내용을 읽거나 URL을 다운로드하지 않는다.",
+        "basis": "lexical_match",
+        "context": "list"
+      },
+      {
+        "block_id": "b000027",
+        "line": 44,
+        "text": "검색의 텍스트 조건은 이름과 목적의 부분 문자열로 ASCII 문자에 대해서만 대소문자를 접는다. 의미 임베딩이나 다국어 형태소 검색이 아니다. 페이지의 `afterId`는 같은 열린 revision과 동일한 조건에서 사용해야 하며, 갱신 후에는 첫 페이지부터 다시 조회해야 한다. 현재 커서는 revision에 암호학적으로 묶이지 않는다. 문서마다 64 MiB, manifest 2 MiB를 상한으로 하며 대규모 그래프의 첫 비인덱스 조회에는 전체 메타데이터를 읽을 수 있다. 에셋 바이트는 이 상한에 포함되지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000035",
+        "line": 52,
+        "text": "이 역할·ID와 권한은 호스트가 정한다. 이 SDK는 로그인, 신원 증명, 서명, 변조 방지 또는 OS 수준 접근 제어를 제공하지 않으므로 신뢰 경계에서 호스트가 인증과 권한 부여를 수행해야 한다. 해시는 손상 감지용이며 서명이 아니다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000037",
+        "line": 54,
+        "text": "트랜잭션은 완성된 그래프와 스키마를 검증한 후 새 불변 revision을 준비하고, 호스트 제공자가 예상 manifest를 확인한 뒤 새 manifest를 마지막에 원자적으로 게시한다. 협력하는 작성자 간 충돌을 감지하며 기존 상태를 보존한다. 다른 프로그램이 잠금 계약을 무시하는 경우까지 강제 직렬화하지 않는다. 실패한 게시가 불변 revision이나 임포트된 미등록 에셋을 남길 수 있다. 자동 삭제는 하지 않으며 명시적인 복구 정책이 필요하다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      }
+    ],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000023",
+        "label": "별도 통합",
+        "target": "../example/FileProvider/docs/Integration.md",
+        "kind": "relative",
+        "line": 36
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "workspace-docs",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

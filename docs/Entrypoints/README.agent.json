@@ -1,0 +1,305 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:58f2be1e0dbaf516ffa7b00bc4bd7dbe8383335decbd7e531ae9d00e296e83d8",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiProjectManager",
+    "name": "iiProjectManager",
+    "root": "SDK/iiProjectManager",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "README.md",
+    "sha256": "156661875cd10dfcda7d00a2022ceb261296f0471f8d5dcf2f1eb29e5aac06a2",
+    "bytes": 1594,
+    "line_count": 29,
+    "encoding": "utf-8",
+    "language": "en"
+  },
+  "document": {
+    "title": "iiProjectManager",
+    "role": "overview",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "id": "b000001",
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# iiProjectManager\n",
+      "level": 1,
+      "title": "iiProjectManager"
+    },
+    {
+      "id": "b000002",
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n"
+    },
+    {
+      "id": "b000003",
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 3,
+      "raw": "A standalone C++23 SDK for goal-centered, self-describing `.iiproject` packages. It defines project identities, user-specified goals, typed semantic graphs, resources, provenance, validation, and a disposable SQLite search index. Applications supply the storage port; the SDK does not depend on another iiSDK module or Qt.\n"
+    },
+    {
+      "id": "b000004",
+      "kind": "blank",
+      "start_line": 4,
+      "end_line": 4,
+      "raw": "\n"
+    },
+    {
+      "id": "b000005",
+      "kind": "paragraph",
+      "start_line": 5,
+      "end_line": 5,
+      "raw": "The separately built [iiFileProvider integration](example/FileProvider/README.md) implements the package port using iiFileProvider, including exclusive creation, atomic metadata publication, and bounded asset import. See [the design and package contract](docs/Design.md) for the format and its operational limits.\n"
+    },
+    {
+      "id": "b000006",
+      "kind": "blank",
+      "start_line": 6,
+      "end_line": 6,
+      "raw": "\n"
+    },
+    {
+      "id": "b000007",
+      "kind": "fenced_code",
+      "start_line": 7,
+      "end_line": 11,
+      "raw": "```sh\ncmake -S . -B build -DBUILD_TESTING=ON\ncmake --build build\nctest --test-dir build --output-on-failure\n```\n",
+      "language": "sh",
+      "code": "cmake -S . -B build -DBUILD_TESTING=ON\ncmake --build build\nctest --test-dir build --output-on-failure\n",
+      "closed": true
+    },
+    {
+      "id": "b000008",
+      "kind": "blank",
+      "start_line": 12,
+      "end_line": 12,
+      "raw": "\n"
+    },
+    {
+      "id": "b000009",
+      "kind": "paragraph",
+      "start_line": 13,
+      "end_line": 13,
+      "raw": "`IIPROJECTMANAGER_WITH_SQLITE=OFF` omits the optional index. `install.sh` installs to `~/.local/SDK/iiProjectManager` by default. The installed CMake targets are `iiProjectManager::iiProjectManager` and, when enabled, `iiProjectManager::Sqlite`.\n"
+    },
+    {
+      "id": "b000010",
+      "kind": "blank",
+      "start_line": 14,
+      "end_line": 14,
+      "raw": "\n"
+    },
+    {
+      "id": "b000011",
+      "kind": "paragraph",
+      "start_line": 15,
+      "end_line": 16,
+      "raw": "The module and tests build in `build/`; the compatibility links and isolated\ntest resources are described in [BuildLayout.md](docs/BuildLayout.md).\n"
+    },
+    {
+      "id": "b000012",
+      "kind": "blank",
+      "start_line": 17,
+      "end_line": 17,
+      "raw": "\n"
+    },
+    {
+      "id": "b000013",
+      "kind": "html",
+      "start_line": 18,
+      "end_line": 18,
+      "raw": "<!-- workspace-docs:readme:start -->\n"
+    },
+    {
+      "id": "b000014",
+      "kind": "heading",
+      "start_line": 19,
+      "end_line": 19,
+      "raw": "## Documentation entry points\n",
+      "level": 2,
+      "title": "Documentation entry points"
+    },
+    {
+      "id": "b000015",
+      "kind": "blank",
+      "start_line": 20,
+      "end_line": 20,
+      "raw": "\n"
+    },
+    {
+      "id": "b000016",
+      "kind": "list",
+      "start_line": 21,
+      "end_line": 24,
+      "raw": "- Human overview: this English `README.md`.\n- Agent instructions: [AGENT.md](AGENT.md).\n- Human documentation: [documentation index](docs/README.md).\n- Structured agent documentation: [agent index](docs/agent-index.json).\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Human overview: this English `README.md`.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Agent instructions: [AGENT.md](AGENT.md).",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Human documentation: [documentation index](docs/README.md).",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Structured agent documentation: [agent index](docs/agent-index.json).",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "id": "b000017",
+      "kind": "blank",
+      "start_line": 25,
+      "end_line": 25,
+      "raw": "\n"
+    },
+    {
+      "id": "b000018",
+      "kind": "heading",
+      "start_line": 26,
+      "end_line": 26,
+      "raw": "### Child projects\n",
+      "level": 3,
+      "title": "Child projects"
+    },
+    {
+      "id": "b000019",
+      "kind": "blank",
+      "start_line": 27,
+      "end_line": 27,
+      "raw": "\n"
+    },
+    {
+      "id": "b000020",
+      "kind": "list",
+      "start_line": 28,
+      "end_line": 28,
+      "raw": "- [`SDK/iiProjectManager/example/FileProvider`](example/FileProvider/README.md)\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "[`SDK/iiProjectManager/example/FileProvider`](example/FileProvider/README.md)",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "id": "b000021",
+      "kind": "html",
+      "start_line": 29,
+      "end_line": 29,
+      "raw": "<!-- workspace-docs:readme:end -->\n"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "iiProjectManager",
+      "anchor": "iiprojectmanager",
+      "start_line": 1
+    },
+    {
+      "block_id": "b000014",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "Documentation entry points",
+      "anchor": "documentation-entry-points",
+      "start_line": 19
+    },
+    {
+      "block_id": "b000018",
+      "parent_id": "b000014",
+      "level": 3,
+      "title": "Child projects",
+      "anchor": "child-projects",
+      "start_line": 26
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [],
+    "commands": [
+      {
+        "block_id": "b000007",
+        "language": "sh",
+        "code": "cmake -S . -B build -DBUILD_TESTING=ON\ncmake --build build\nctest --test-dir build --output-on-failure\n"
+      }
+    ],
+    "links": [
+      {
+        "block_id": "b000005",
+        "label": "iiFileProvider integration",
+        "target": "example/FileProvider/README.md",
+        "kind": "relative",
+        "line": 5
+      },
+      {
+        "block_id": "b000005",
+        "label": "the design and package contract",
+        "target": "docs/Design.md",
+        "kind": "relative",
+        "line": 5
+      },
+      {
+        "block_id": "b000011",
+        "label": "BuildLayout.md",
+        "target": "docs/BuildLayout.md",
+        "kind": "relative",
+        "line": 16
+      },
+      {
+        "block_id": "b000016",
+        "label": "AGENT.md",
+        "target": "AGENT.md",
+        "kind": "relative",
+        "line": 22
+      },
+      {
+        "block_id": "b000016",
+        "label": "documentation index",
+        "target": "docs/README.md",
+        "kind": "relative",
+        "line": 23
+      },
+      {
+        "block_id": "b000016",
+        "label": "agent index",
+        "target": "docs/agent-index.json",
+        "kind": "relative",
+        "line": 24
+      },
+      {
+        "block_id": "b000020",
+        "label": "`SDK/iiProjectManager/example/FileProvider`",
+        "target": "example/FileProvider/README.md",
+        "kind": "relative",
+        "line": 28
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "workspace-docs",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

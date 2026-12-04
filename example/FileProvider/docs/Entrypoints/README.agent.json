@@ -1,0 +1,210 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:b598be5c6ef5b397ba28d8bb797985aeda6cdbec8aaeea432bb09cada50b3d4d",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiProjectManager%2Fexample%2FFileProvider",
+    "name": "FileProvider",
+    "root": "SDK/iiProjectManager/example/FileProvider",
+    "kind": "application"
+  },
+  "source": {
+    "path": "README.md",
+    "sha256": "f9c4e9b5aa5e76b8d8569ade95111f87b8aff0563fadb8eb4d1a7db0663472a7",
+    "bytes": 1100,
+    "line_count": 16,
+    "encoding": "utf-8",
+    "language": "en"
+  },
+  "document": {
+    "title": "iiFileProvider package integration",
+    "role": "overview",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "id": "b000001",
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# iiFileProvider package integration\n",
+      "level": 1,
+      "title": "iiFileProvider package integration"
+    },
+    {
+      "id": "b000002",
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n"
+    },
+    {
+      "id": "b000003",
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 3,
+      "raw": "This independently configured application-owned bridge connects `iiProjectManager` to iiFileProvider's native file APIs. It creates and reads `.iiproject` directories, publishes metadata through the provider, imports assets in bounded chunks, and can open the rebuildable SQLite index. It does not add an SDK-to-SDK dependency to iiProjectManager.\n"
+    },
+    {
+      "id": "b000004",
+      "kind": "blank",
+      "start_line": 4,
+      "end_line": 4,
+      "raw": "\n"
+    },
+    {
+      "id": "b000005",
+      "kind": "paragraph",
+      "start_line": 5,
+      "end_line": 5,
+      "raw": "See [the integration contract](docs/Integration.md) for ownership, concurrency, platform, and portability details.\n"
+    },
+    {
+      "id": "b000006",
+      "kind": "blank",
+      "start_line": 6,
+      "end_line": 6,
+      "raw": "\n"
+    },
+    {
+      "id": "b000007",
+      "kind": "paragraph",
+      "start_line": 7,
+      "end_line": 7,
+      "raw": "The optional `ii-project` executable exposes JSON inspection, queries, resource resolution, user edits, and separately recorded agent proposals. The executable's claimed actor is not authentication; a host must authorize access before exposing it to an untrusted caller.\n"
+    },
+    {
+      "id": "b000008",
+      "kind": "blank",
+      "start_line": 8,
+      "end_line": 8,
+      "raw": "\n"
+    },
+    {
+      "id": "b000009",
+      "kind": "html",
+      "start_line": 9,
+      "end_line": 9,
+      "raw": "<!-- workspace-docs:readme:start -->\n"
+    },
+    {
+      "id": "b000010",
+      "kind": "heading",
+      "start_line": 10,
+      "end_line": 10,
+      "raw": "## Documentation entry points\n",
+      "level": 2,
+      "title": "Documentation entry points"
+    },
+    {
+      "id": "b000011",
+      "kind": "blank",
+      "start_line": 11,
+      "end_line": 11,
+      "raw": "\n"
+    },
+    {
+      "id": "b000012",
+      "kind": "list",
+      "start_line": 12,
+      "end_line": 15,
+      "raw": "- Human overview: this English `README.md`.\n- Agent instructions: [AGENT.md](AGENT.md).\n- Human documentation: [documentation index](docs/README.md).\n- Structured agent documentation: [agent index](docs/agent-index.json).\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Human overview: this English `README.md`.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Agent instructions: [AGENT.md](AGENT.md).",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Human documentation: [documentation index](docs/README.md).",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Structured agent documentation: [agent index](docs/agent-index.json).",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "id": "b000013",
+      "kind": "html",
+      "start_line": 16,
+      "end_line": 16,
+      "raw": "<!-- workspace-docs:readme:end -->\n"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "iiFileProvider package integration",
+      "anchor": "iifileprovider-package-integration",
+      "start_line": 1
+    },
+    {
+      "block_id": "b000010",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "Documentation entry points",
+      "anchor": "documentation-entry-points",
+      "start_line": 10
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000007",
+        "line": 7,
+        "text": "The optional `ii-project` executable exposes JSON inspection, queries, resource resolution, user edits, and separately recorded agent proposals. The executable's claimed actor is not authentication; a host must authorize access before exposing it to an untrusted caller.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      }
+    ],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000005",
+        "label": "the integration contract",
+        "target": "docs/Integration.md",
+        "kind": "relative",
+        "line": 5
+      },
+      {
+        "block_id": "b000012",
+        "label": "AGENT.md",
+        "target": "AGENT.md",
+        "kind": "relative",
+        "line": 13
+      },
+      {
+        "block_id": "b000012",
+        "label": "documentation index",
+        "target": "docs/README.md",
+        "kind": "relative",
+        "line": 14
+      },
+      {
+        "block_id": "b000012",
+        "label": "agent index",
+        "target": "docs/agent-index.json",
+        "kind": "relative",
+        "line": 15
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "workspace-docs",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}
