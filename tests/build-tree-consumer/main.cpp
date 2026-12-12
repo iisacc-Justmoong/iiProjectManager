@@ -1,4 +1,4 @@
-#include <ProjectManager.h>
+#include <iiProjectManager/ProjectManager.h>
 
 int main() {
     const auto permissions = iiProjectManager::Capabilities::editor();

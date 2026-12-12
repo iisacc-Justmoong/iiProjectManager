@@ -14,12 +14,18 @@ endif()
 option(BUILD_SHARED_LIBS "Build iiProjectManager as shared libraries" ON)
 option(IIPROJECTMANAGER_WITH_SQLITE "Build the optional, caller-owned SQLite index" ON)
 
+foreach(_header ProjectManager.h SqliteIndex.h)
+    file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/include/iiProjectManager/${_header}"
+        CONTENT "#pragma once\n#include \"${CMAKE_CURRENT_SOURCE_DIR}/src/${_header}\"\n")
+endforeach()
+
 add_library(iiProjectManager src/ProjectManager.cpp src/ProjectCodec.cpp
     src/ProjectValidation.cpp src/ProjectQuery.cpp)
 add_library(iiProjectManager::iiProjectManager ALIAS iiProjectManager)
 target_compile_features(iiProjectManager PUBLIC cxx_std_23)
 set_target_properties(iiProjectManager PROPERTIES CXX_EXTENSIONS OFF POSITION_INDEPENDENT_CODE ON)
 target_include_directories(iiProjectManager PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/iiProjectManager>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
