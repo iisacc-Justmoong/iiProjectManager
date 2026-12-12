@@ -79,6 +79,11 @@ if(BUILD_TESTING)
         "-DHELPER=${CMAKE_CURRENT_SOURCE_DIR}/cmake/InstallPrefix.cmake"
         "-DEXPECTED=${_project_user_home}/.local/SDK/iiProjectManager"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/install_prefix.cmake")
+    add_test(NAME iiProjectManager.build_tree_consumer COMMAND "${CMAKE_COMMAND}"
+        "-DSOURCE_ROOT=${CMAKE_CURRENT_SOURCE_DIR}" "-DBUILD_ROOT=${CMAKE_CURRENT_BINARY_DIR}"
+        "-DBUILD_GENERATOR=${CMAKE_GENERATOR}" "-DBUILD_CONFIG=$<CONFIG>"
+        "-DCXX_COMPILER=${CMAKE_CXX_COMPILER}" "-DCTEST_COMMAND=${CMAKE_CTEST_COMMAND}"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/build_tree_consumer.cmake")
     unset(_project_user_home)
     if(UNIX)
         project_resource_test(iiProjectManager.resource_links "${Python3_EXECUTABLE}" -B
@@ -124,6 +129,8 @@ if(IIPROJECTMANAGER_WITH_SQLITE)
 endif()
 install(FILES src/ProjectManager.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/iiProjectManager)
 install(EXPORT iiProjectManagerTargets NAMESPACE iiProjectManager:: DESTINATION ${_package_dir})
+export(EXPORT iiProjectManagerTargets NAMESPACE iiProjectManager::
+    FILE "${CMAKE_CURRENT_BINARY_DIR}/iiProjectManagerTargets.cmake")
 configure_package_config_file(cmake/iiProjectManagerConfig.cmake.in
     ${CMAKE_CURRENT_BINARY_DIR}/iiProjectManagerConfig.cmake INSTALL_DESTINATION ${_package_dir})
 write_basic_package_version_file(${CMAKE_CURRENT_BINARY_DIR}/iiProjectManagerConfigVersion.cmake

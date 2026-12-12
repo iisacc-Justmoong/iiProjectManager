@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.24)
+project(ProjectManagerBuildTreeConsumer LANGUAGES CXX)
+find_package(iiProjectManager 0.1 CONFIG REQUIRED)
+add_executable(consumer main.cpp)
+target_link_libraries(consumer PRIVATE iiProjectManager::iiProjectManager)
+if(WIN32)
+    add_custom_command(TARGET consumer POST_BUILD COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+        $<TARGET_RUNTIME_DLLS:consumer> "$<TARGET_FILE_DIR:consumer>" COMMAND_EXPAND_LISTS)
+endif()
+enable_testing()
+add_test(NAME ProjectManagerBuildTreeConsumer COMMAND consumer)

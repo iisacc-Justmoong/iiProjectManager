@@ -7,3 +7,5 @@ Society의 기존 빌드가 참조하는 모듈과 FileProvider 브리지 패키
 테스트 작업 공간 도구는 `IIPROJECTMANAGER_TEST_PROVIDER_PYTHON_DIR`로 Python 어댑터 위치를 지정할 수 있다. 이는 테스트 전용이며 프로젝트 관리 라이브러리 자체는 다른 SDK 모듈을 찾거나 링크하지 않는다. `install.sh`의 `BUILD_JOBS`로 빌드 병렬도를 조절한다.
 
 테스트 인자의 `@WORK@/경로`는 실행 플랫폼의 경로 구분자로 변환한다. 기본 설치 경로 검사는 Windows의 역슬래시와 CMake의 슬래시 표기를 같은 경로로 비교하며, 실제 설치를 수행하지 않는다.
+
+빌드한 SDK를 설치하지 않고 사용하는 CMake 소비자는 `iiProjectManager_DIR`을 이 모듈의 `build/`로 지정한다. 빌드 트리 패키지는 현재 소스와 빌드 산출물을 참조하며, 설치 패키지의 경로나 동작은 바꾸지 않는다. 독립 소비자 구성·링크·실행 테스트도 설치 없이 수행한다.

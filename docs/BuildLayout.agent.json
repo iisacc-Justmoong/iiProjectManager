@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/BuildLayout.md",
-    "sha256": "da14c9f74ea2c9af7e2fa974a189823101809b2f9b6b8a8c6039e3961c751a04",
-    "bytes": 1637,
-    "line_count": 9,
+    "sha256": "8c8ba8fb75f0a832c90c17875438057ad9e528b70cda6aa2877887eab198f84f",
+    "bytes": 1993,
+    "line_count": 11,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -86,6 +86,20 @@
       "start_line": 9,
       "end_line": 9,
       "raw": "테스트 인자의 `@WORK@/경로`는 실행 플랫폼의 경로 구분자로 변환한다. 기본 설치 경로 검사는 Windows의 역슬래시와 CMake의 슬래시 표기를 같은 경로로 비교하며, 실제 설치를 수행하지 않는다.\n"
+    },
+    {
+      "id": "b000010",
+      "kind": "blank",
+      "start_line": 10,
+      "end_line": 10,
+      "raw": "\n"
+    },
+    {
+      "id": "b000011",
+      "kind": "paragraph",
+      "start_line": 11,
+      "end_line": 11,
+      "raw": "빌드한 SDK를 설치하지 않고 사용하는 CMake 소비자는 `iiProjectManager_DIR`을 이 모듈의 `build/`로 지정한다. 빌드 트리 패키지는 현재 소스와 빌드 산출물을 참조하며, 설치 패키지의 경로나 동작은 바꾸지 않는다. 독립 소비자 구성·링크·실행 테스트도 설치 없이 수행한다.\n"
     }
   ],
   "outline": [

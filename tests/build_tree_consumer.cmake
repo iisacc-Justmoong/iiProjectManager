@@ -1,0 +1,15 @@
+if(NOT SOURCE_ROOT OR NOT BUILD_ROOT OR NOT BUILD_GENERATOR OR NOT CXX_COMPILER OR NOT CTEST_COMMAND)
+    message(FATAL_ERROR "A configured build and compiler are required")
+endif()
+set(consumer_build "${BUILD_ROOT}/build-tree-consumer/build")
+function(run)
+    execute_process(COMMAND ${ARGV} RESULT_VARIABLE result)
+    if(NOT result EQUAL 0)
+        message(FATAL_ERROR "Build-tree consumer command failed: ${ARGV}")
+    endif()
+endfunction()
+run("${CMAKE_COMMAND}" -S "${SOURCE_ROOT}/tests/build-tree-consumer" -B "${consumer_build}"
+    -G "${BUILD_GENERATOR}" "-DCMAKE_CXX_COMPILER=${CXX_COMPILER}"
+    "-DCMAKE_BUILD_TYPE=${BUILD_CONFIG}" "-DiiProjectManager_DIR=${BUILD_ROOT}")
+run("${CMAKE_COMMAND}" --build "${consumer_build}" --config "${BUILD_CONFIG}")
+run("${CTEST_COMMAND}" --test-dir "${consumer_build}" -C "${BUILD_CONFIG}" --output-on-failure --no-tests=error)
