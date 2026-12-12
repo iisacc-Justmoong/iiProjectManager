@@ -34,7 +34,8 @@ def run(resources, command, *, execute=subprocess.run):
     else:
         raise FileExistsError("Cannot reserve a test workspace")
     try:
-        expanded = [part.replace("@WORK@", str(owner)) for part in command]
+        expanded = [str(owner / part[len("@WORK@/"):]) if part.startswith("@WORK@/")
+                    else part.replace("@WORK@", str(owner)) for part in command]
         env = dict(os.environ, TMPDIR=str(owner), TMP=str(owner), TEMP=str(owner))
         return execute(expanded, cwd=owner, env=env, check=False).returncode
     finally:

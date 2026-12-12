@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/BuildLayout.md",
-    "sha256": "b5f6688f81cb8ca2ba8f681a22e000354ee1079c9fff7274b4f9c7ea58ca6ad6",
-    "bytes": 1384,
-    "line_count": 7,
+    "sha256": "da14c9f74ea2c9af7e2fa974a189823101809b2f9b6b8a8c6039e3961c751a04",
+    "bytes": 1637,
+    "line_count": 9,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -72,6 +72,20 @@
       "start_line": 7,
       "end_line": 7,
       "raw": "테스트 작업 공간 도구는 `IIPROJECTMANAGER_TEST_PROVIDER_PYTHON_DIR`로 Python 어댑터 위치를 지정할 수 있다. 이는 테스트 전용이며 프로젝트 관리 라이브러리 자체는 다른 SDK 모듈을 찾거나 링크하지 않는다. `install.sh`의 `BUILD_JOBS`로 빌드 병렬도를 조절한다.\n"
+    },
+    {
+      "id": "b000008",
+      "kind": "blank",
+      "start_line": 8,
+      "end_line": 8,
+      "raw": "\n"
+    },
+    {
+      "id": "b000009",
+      "kind": "paragraph",
+      "start_line": 9,
+      "end_line": 9,
+      "raw": "테스트 인자의 `@WORK@/경로`는 실행 플랫폼의 경로 구분자로 변환한다. 기본 설치 경로 검사는 Windows의 역슬래시와 CMake의 슬래시 표기를 같은 경로로 비교하며, 실제 설치를 수행하지 않는다.\n"
     }
   ],
   "outline": [
@@ -90,6 +104,13 @@
         "block_id": "b000007",
         "line": 7,
         "text": "테스트 작업 공간 도구는 `IIPROJECTMANAGER_TEST_PROVIDER_PYTHON_DIR`로 Python 어댑터 위치를 지정할 수 있다. 이는 테스트 전용이며 프로젝트 관리 라이브러리 자체는 다른 SDK 모듈을 찾거나 링크하지 않는다. `install.sh`의 `BUILD_JOBS`로 빌드 병렬도를 조절한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000009",
+        "line": 9,
+        "text": "테스트 인자의 `@WORK@/경로`는 실행 플랫폼의 경로 구분자로 변환한다. 기본 설치 경로 검사는 Windows의 역슬래시와 CMake의 슬래시 표기를 같은 경로로 비교하며, 실제 설치를 수행하지 않는다.",
         "basis": "lexical_match",
         "context": "paragraph"
       }
